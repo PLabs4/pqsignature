@@ -1,0 +1,18 @@
+[package]
+name = "keccak256"
+version.workspace = true
+edition.workspace = true
+publish = false
+license.workspace = true
+repository.workspace = true
+description = "Ethereum Keccak-256 (FIPS 202 sponge with original Keccak padding)"
+
+[features]
+# Pick the batched hashes' backend from the CPU, not only the target.
+std = []
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+sha3.workspace = true

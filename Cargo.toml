@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/keccak256",
+    "crates/lean_xmss",
+    "crates/lean_sphincs",
+    "crates/single_bench",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/PLabs4/pqsignature"
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(leanvm_tier)"] }
+
+[workspace.lints.clippy]
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+
+[workspace.dependencies]
+keccak256 = { path = "crates/keccak256" }
+lean_xmss = { path = "crates/lean_xmss" }
+lean_sphincs = { path = "crates/lean_sphincs" }
+rand = "0.9"
+sha3 = "0.11"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

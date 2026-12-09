@@ -1,0 +1,19 @@
+[package]
+name = "single_bench"
+version.workspace = true
+edition.workspace = true
+publish = false
+license.workspace = true
+repository.workspace = true
+description = "Single-signature leanXMSS / leanSPHINCS timing harness"
+
+[[bin]]
+name = "single_bench"
+path = "src/main.rs"
+
+[dependencies]
+lean_xmss = { workspace = true }
+lean_sphincs = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,26 @@
+[package]
+name = "lean_xmss"
+version.workspace = true
+edition.workspace = true
+publish = false
+license.workspace = true
+repository.workspace = true
+description = "leanXMSS signatures over Keccak-256"
+
+[features]
+default = ["std"]
+std = ["keccak256/std"]
+
+[lints]
+workspace = true
+
+[dependencies]
+keccak256.workspace = true
+
+[dev-dependencies]
+rand.workspace = true
+
+[[test]]
+name = "lean_xmss"
+path = "tests/lean_xmss/main.rs"
+required-features = ["std"]
